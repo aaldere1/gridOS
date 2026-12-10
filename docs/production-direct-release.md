@@ -31,7 +31,7 @@ to the active pane only if the source no longer exists. That makes pane-to-pane
 copy/paste reliable after pane switching, repeated paste events, and
 drag-to-rearrange layout changes. It preserves username-free screenshots,
 Command-T pane creation, Control-Tab traversal, AI Command Helper screenshot
-OCR, DeepSeek/xAI provider support, and signed/notarized proof for the final
+OCR, DeepSeek provider support, and signed/notarized proof for the final
 artifact.
 
 ## First Launch

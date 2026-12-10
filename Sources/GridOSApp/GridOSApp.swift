@@ -8,8 +8,10 @@ import TerminalCore
 struct GridOSApplication: App {
     @NSApplicationDelegateAdaptor(GridOSApplicationDelegate.self) private var appDelegate
 
-    #if DEBUG
     init() {
+        GridOSAppPreferences.migrateCommandIntelligencePreferences()
+
+        #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("--phase9-ready-smoke")
             || arguments.contains("--phase9-input-latency-smoke")
@@ -34,8 +36,8 @@ struct GridOSApplication: App {
         if arguments.contains("--phase11-alpha-smoke") {
             Phase11AlphaSmokeCoordinator.writeHeadlessFallbackIfRequested(arguments: arguments)
         }
+        #endif
     }
-    #endif
 
     var body: some Scene {
         WindowGroup {

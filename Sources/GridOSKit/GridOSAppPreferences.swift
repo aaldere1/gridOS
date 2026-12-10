@@ -18,14 +18,13 @@ public struct GridOSAppPreferences: Equatable, Sendable {
     public static let defaultCommandIntelligenceModelID = "claude-sonnet-4-20250514"
     public static let defaultOpenAICommandIntelligenceModelID = "gpt-5.2"
     public static let defaultDeepSeekCommandIntelligenceModelID = "deepseek-v4-flash"
-    public static let defaultXAICommandIntelligenceModelID = "grok-4.3"
     public static let menuBarExtraAvailable = false
     public static let defaultShowMenuBarExtra = false
     public static let defaultNotificationsEnabled = false
     public static let defaultIndexWorkspaceMetadata = false
     public static let defaultPrivacySafetyLaunchAccepted = false
     public static let supportedVisualModeRawValues = ["tron", "matrix", "amberCRT", "redline", "severance", "appleNative"]
-    public static let supportedCommandIntelligenceProviderIDs = ["anthropic", "openai", "deepseek", "xai"]
+    public static let supportedCommandIntelligenceProviderIDs = ["anthropic", "openai", "deepseek"]
     public static let supportedCommandIntelligenceModelIDs = [
         "claude-opus-4-1-20250805",
         "claude-sonnet-4-20250514",
@@ -36,9 +35,7 @@ public struct GridOSAppPreferences: Equatable, Sendable {
         "gpt-5-mini",
         "gpt-5-nano",
         "deepseek-v4-flash",
-        "deepseek-v4-pro",
-        "grok-4.3",
-        "grok-build-0.1"
+        "deepseek-v4-pro"
     ]
     public static let fontSizeRange = 10.0...24.0
     public static let visualIntensityRange = 0.0...1.0
@@ -119,14 +116,17 @@ public struct GridOSAppPreferences: Equatable, Sendable {
             return defaultOpenAICommandIntelligenceModelID
         case "deepseek":
             return defaultDeepSeekCommandIntelligenceModelID
-        case "xai":
-            return defaultXAICommandIntelligenceModelID
         default:
             return defaultCommandIntelligenceModelID
         }
     }
 
     public static func normalizedCommandIntelligenceModelID(_ rawValue: String, providerID: String) -> String {
+        let trimmedProviderID = providerID.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmedProviderID.isEmpty || supportedCommandIntelligenceProviderIDs.contains(trimmedProviderID) else {
+            return defaultCommandIntelligenceModelID
+        }
+
         let trimmedRawValue = rawValue.trimmingCharacters(in: .whitespacesAndNewlines)
 
         guard !trimmedRawValue.isEmpty else {
@@ -134,6 +134,24 @@ public struct GridOSAppPreferences: Equatable, Sendable {
         }
 
         return trimmedRawValue
+    }
+
+    public static func migrateCommandIntelligencePreferences(in userDefaults: UserDefaults = .standard) {
+        guard let storedProviderID = userDefaults.string(forKey: commandIntelligenceProviderStorageKey) else {
+            return
+        }
+
+        let trimmedProviderID = storedProviderID.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !supportedCommandIntelligenceProviderIDs.contains(trimmedProviderID) else {
+            return
+        }
+
+        userDefaults.set(defaultCommandIntelligenceProviderID, forKey: commandIntelligenceProviderStorageKey)
+        let storedModelID = userDefaults.string(forKey: commandIntelligenceModelStorageKey)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !trimmedProviderID.isEmpty || storedModelID.isEmpty {
+            userDefaults.set(defaultCommandIntelligenceModelID, forKey: commandIntelligenceModelStorageKey)
+        }
     }
 
     public static let defaultValue = GridOSAppPreferences()

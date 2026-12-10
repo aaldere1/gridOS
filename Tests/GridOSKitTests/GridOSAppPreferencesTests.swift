@@ -1,3 +1,4 @@
+import Foundation
 import XCTest
 @testable import GridOSKit
 
@@ -107,7 +108,25 @@ final class GridOSAppPreferencesTests: XCTestCase {
         XCTAssertEqual(GridOSAppPreferences.defaultCommandIntelligenceModelID, "claude-sonnet-4-20250514")
         XCTAssertEqual(GridOSAppPreferences.defaultOpenAICommandIntelligenceModelID, "gpt-5.2")
         XCTAssertEqual(GridOSAppPreferences.defaultDeepSeekCommandIntelligenceModelID, "deepseek-v4-flash")
-        XCTAssertEqual(GridOSAppPreferences.defaultXAICommandIntelligenceModelID, "grok-4.3")
+        XCTAssertEqual(
+            GridOSAppPreferences.supportedCommandIntelligenceProviderIDs,
+            ["anthropic", "openai", "deepseek"]
+        )
+        XCTAssertEqual(
+            GridOSAppPreferences.supportedCommandIntelligenceModelIDs,
+            [
+                "claude-opus-4-1-20250805",
+                "claude-sonnet-4-20250514",
+                "claude-3-7-sonnet-20250219",
+                "claude-3-5-haiku-20241022",
+                "gpt-5.2",
+                "gpt-5",
+                "gpt-5-mini",
+                "gpt-5-nano",
+                "deepseek-v4-flash",
+                "deepseek-v4-pro"
+            ]
+        )
 
         let persistedKeys = [
             GridOSAppPreferences.commandIntelligenceProviderStorageKey,
@@ -136,9 +155,9 @@ final class GridOSAppPreferencesTests: XCTestCase {
         XCTAssertEqual(GridOSAppPreferences.normalizedCommandIntelligenceProviderID(" anthropic "), "anthropic")
         XCTAssertEqual(GridOSAppPreferences.normalizedCommandIntelligenceProviderID("openai"), "openai")
         XCTAssertEqual(GridOSAppPreferences.normalizedCommandIntelligenceProviderID("deepseek"), "deepseek")
-        XCTAssertEqual(GridOSAppPreferences.normalizedCommandIntelligenceProviderID("xai"), "xai")
         XCTAssertEqual(GridOSAppPreferences.normalizedCommandIntelligenceProviderID(""), "anthropic")
         XCTAssertEqual(GridOSAppPreferences.normalizedCommandIntelligenceProviderID("ollama"), "anthropic")
+        XCTAssertEqual(GridOSAppPreferences.normalizedCommandIntelligenceProviderID("unsupported-provider"), "anthropic")
 
         XCTAssertEqual(
             GridOSAppPreferences.normalizedCommandIntelligenceModelID("claude-sonnet-4-20250514"),
@@ -158,13 +177,50 @@ final class GridOSAppPreferencesTests: XCTestCase {
             "deepseek-v4-flash"
         )
         XCTAssertEqual(
-            GridOSAppPreferences.normalizedCommandIntelligenceModelID("", providerID: "xai"),
-            "grok-4.3"
+            GridOSAppPreferences.normalizedCommandIntelligenceModelID("stale-model", providerID: "unsupported-provider"),
+            "claude-sonnet-4-20250514"
+        )
+        XCTAssertEqual(
+            GridOSAppPreferences.normalizedCommandIntelligenceModelID("", providerID: "unsupported-provider"),
+            "claude-sonnet-4-20250514"
         )
         XCTAssertEqual(GridOSAppPreferences.normalizedCommandIntelligenceModelID("gpt-5-mini"), "gpt-5-mini")
         XCTAssertEqual(GridOSAppPreferences.normalizedCommandIntelligenceModelID("deepseek-v4-pro"), "deepseek-v4-pro")
-        XCTAssertEqual(GridOSAppPreferences.normalizedCommandIntelligenceModelID("grok-build-0.1"), "grok-build-0.1")
         XCTAssertEqual(GridOSAppPreferences.normalizedCommandIntelligenceModelID("custom-model-id"), "custom-model-id")
+    }
+
+    func testMigrateCommandIntelligencePreferencesResetsUnsupportedProviderToDefault() throws {
+        let suiteName = "GridOSAppPreferencesTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        GridOSAppPreferences.migrateCommandIntelligencePreferences(in: defaults)
+        XCTAssertNil(defaults.string(forKey: GridOSAppPreferences.commandIntelligenceProviderStorageKey))
+        XCTAssertNil(defaults.string(forKey: GridOSAppPreferences.commandIntelligenceModelStorageKey))
+
+        defaults.set("retired-provider", forKey: GridOSAppPreferences.commandIntelligenceProviderStorageKey)
+        defaults.set("retired-model", forKey: GridOSAppPreferences.commandIntelligenceModelStorageKey)
+        GridOSAppPreferences.migrateCommandIntelligencePreferences(in: defaults)
+        XCTAssertEqual(
+            defaults.string(forKey: GridOSAppPreferences.commandIntelligenceProviderStorageKey),
+            GridOSAppPreferences.defaultCommandIntelligenceProviderID
+        )
+        XCTAssertEqual(
+            defaults.string(forKey: GridOSAppPreferences.commandIntelligenceModelStorageKey),
+            GridOSAppPreferences.defaultCommandIntelligenceModelID
+        )
+
+        defaults.set("openai", forKey: GridOSAppPreferences.commandIntelligenceProviderStorageKey)
+        defaults.set("gpt-5-mini", forKey: GridOSAppPreferences.commandIntelligenceModelStorageKey)
+        GridOSAppPreferences.migrateCommandIntelligencePreferences(in: defaults)
+        XCTAssertEqual(defaults.string(forKey: GridOSAppPreferences.commandIntelligenceProviderStorageKey), "openai")
+        XCTAssertEqual(defaults.string(forKey: GridOSAppPreferences.commandIntelligenceModelStorageKey), "gpt-5-mini")
+
+        defaults.set("deepseek", forKey: GridOSAppPreferences.commandIntelligenceProviderStorageKey)
+        defaults.set("deepseek-v4-pro", forKey: GridOSAppPreferences.commandIntelligenceModelStorageKey)
+        GridOSAppPreferences.migrateCommandIntelligencePreferences(in: defaults)
+        XCTAssertEqual(defaults.string(forKey: GridOSAppPreferences.commandIntelligenceProviderStorageKey), "deepseek")
+        XCTAssertEqual(defaults.string(forKey: GridOSAppPreferences.commandIntelligenceModelStorageKey), "deepseek-v4-pro")
     }
 
     func testMacIntegrationPreferencesDoNotStoreSecrets() {

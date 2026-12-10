@@ -160,7 +160,6 @@ Current abstractions:
 - `AnthropicCommandProvider`
 - `OpenAICommandProvider`
 - `DeepSeekCommandProvider`
-- `XAICommandProvider`
 - `CommandCredentialStore`
 - `KeychainCommandCredentialStore`
 - `CommandRiskClassifier`
@@ -172,7 +171,7 @@ Current abstractions:
 
 `CommandIntelligence` owns provider contracts, context preview construction, redaction, credential access, hosted-provider request shaping, deterministic debug fixtures, failure copy, provider/model catalog metadata, and local risk classification. The provider boundary accepts only `LLMCommandRequest.approvedPreview`, which is built from `CommandContextPreview.approvedPayload`; raw terminal assistance input does not go directly to hosted providers.
 
-`AnthropicCommandProvider`, `OpenAICommandProvider`, `DeepSeekCommandProvider`, and `XAICommandProvider` are the live hosted provider paths. They use Foundation `URLSession` directly against Anthropic Messages, OpenAI Responses, DeepSeek Chat Completions, and xAI Responses, with no provider SDK dependency. Each provider requires its own Keychain-backed API key through `KeychainCommandCredentialStore`. Provider and model identifiers may be persisted as normal preferences, including custom model IDs; API keys, prompts, generated commands, and provider responses are not stored in app preferences.
+`AnthropicCommandProvider`, `OpenAICommandProvider`, and `DeepSeekCommandProvider` are the live hosted provider paths. They use Foundation `URLSession` directly against Anthropic Messages, OpenAI Responses, and DeepSeek Chat Completions, with no provider SDK dependency. Each provider requires its own Keychain-backed API key through `KeychainCommandCredentialStore`. Provider and model identifiers may be persisted as normal preferences, including custom model IDs; API keys, prompts, generated commands, and provider responses are not stored in app preferences.
 
 `SecretRedactor` and `CommandContextBuilder` run before every provider send. The palette shows the redacted preview, redaction summaries, and blocked reasons; `CommandIntelligenceService` refuses blocked previews before invoking a hosted provider or the debug fixture.
 
