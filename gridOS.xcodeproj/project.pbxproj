@@ -66,7 +66,6 @@
 		791C0297D7E58B00E308D661 /* CommandIntelligence.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6D1ABD1A285A4D77A862F414 /* CommandIntelligence.framework */; };
 		7A2FD40E5A26573B69BF9331 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 512E1127428923C1991E7539 /* RootView.swift */; };
 		7AFBD444EB08C8EE56EAAF12 /* Phase9PerformanceSmokeCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 834968E7D30E3E18F15E5D37 /* Phase9PerformanceSmokeCoordinator.swift */; };
-		7B1D1B71D8EFA43847FAA185 /* XAICommandProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B306ED7DE13F7150FC8B0EF /* XAICommandProviderTests.swift */; };
 		7BE13CAC39203473A87744EC /* GridOSAppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 741E76722893B0C28248B49F /* GridOSAppPreferences.swift */; };
 		81A4FE4CAFCD98B2B87AB4D3 /* LocalNotificationClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E6E257F9A24DEBD00DA4BAD /* LocalNotificationClient.swift */; };
 		82FE12326A704ABB68E2A558 /* TerminalWorkspaceModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414683704F2D9DED2FD12FA6 /* TerminalWorkspaceModelTests.swift */; };
@@ -408,7 +407,6 @@
 		7203202B91E4279C759B7EDC /* KeychainCredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainCredentialStore.swift; sourceTree = "<group>"; };
 		741E76722893B0C28248B49F /* GridOSAppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GridOSAppPreferences.swift; sourceTree = "<group>"; };
 		7512B6313336D1C4E99CA2D6 /* CommandContextBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandContextBuilder.swift; sourceTree = "<group>"; };
-		7B306ED7DE13F7150FC8B0EF /* XAICommandProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XAICommandProviderTests.swift; sourceTree = "<group>"; };
 		7F1CD6CB3F3364E71F15D172 /* CommandIntelligenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandIntelligenceService.swift; sourceTree = "<group>"; };
 		834968E7D30E3E18F15E5D37 /* Phase9PerformanceSmokeCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase9PerformanceSmokeCoordinator.swift; sourceTree = "<group>"; };
 		844A7D9EAECBC7815E541E14 /* CommandCredentialStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandCredentialStoreTests.swift; sourceTree = "<group>"; };
@@ -752,7 +750,6 @@
 				19C535FF648ECB0794DCCA74 /* DeepSeekCommandProviderTests.swift */,
 				869E2AAB9EB886FDEF34B2DE /* OpenAICommandProviderTests.swift */,
 				4CC16CEB528CC0915A90E16D /* SecretRedactorTests.swift */,
-				7B306ED7DE13F7150FC8B0EF /* XAICommandProviderTests.swift */,
 			);
 			path = CommandIntelligenceTests;
 			sourceTree = "<group>";
@@ -1097,7 +1094,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					630CCF7786B746F898743DAA = {
 						DevelopmentTeam = "";
@@ -1123,19 +1120,19 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				84079C839D5B1068F78F0197 /* CommandIntelligence */,
-				96F467AD7D8155E34BD27CEE /* CommandIntelligenceTests */,
+				630CCF7786B746F898743DAA /* gridOS */,
 				0089BA194C18C04899040AD9 /* GridOSKit */,
-				100825E750D842241C98CFF7 /* GridOSKitTests */,
-				64D1A5E22DDD2AFDDB327F3D /* Integrations */,
-				990E520D222B5CAD5AD6359E /* IntegrationsTests */,
+				F7A0D5F0B763ECC9E27DCE4D /* TerminalCore */,
 				D13A5694669E4963B4985D5D /* RenderCore */,
 				FF02DFFB2AE4C8594D474BCA /* RenderCoreTests */,
 				5AA73FDF1FE6F38C96A774B1 /* SystemMetrics */,
 				64E2B0CF68B761E29F4A9CB2 /* SystemMetricsTests */,
-				F7A0D5F0B763ECC9E27DCE4D /* TerminalCore */,
+				84079C839D5B1068F78F0197 /* CommandIntelligence */,
+				96F467AD7D8155E34BD27CEE /* CommandIntelligenceTests */,
+				64D1A5E22DDD2AFDDB327F3D /* Integrations */,
+				990E520D222B5CAD5AD6359E /* IntegrationsTests */,
+				100825E750D842241C98CFF7 /* GridOSKitTests */,
 				06CE6DA54421071FA72D113D /* TerminalCoreTests */,
-				630CCF7786B746F898743DAA /* gridOS */,
 			);
 		};
 /* End PBXProject section */
@@ -1178,7 +1175,6 @@
 				3BCA73411403246CF1C1CC31 /* DeepSeekCommandProviderTests.swift in Sources */,
 				DB3EABB47A8A55F1A213A897 /* OpenAICommandProviderTests.swift in Sources */,
 				B0B3B9349739E3480450C8CE /* SecretRedactorTests.swift in Sources */,
-				7B1D1B71D8EFA43847FAA185 /* XAICommandProviderTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

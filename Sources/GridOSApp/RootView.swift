@@ -290,7 +290,7 @@ struct RootView: View {
         LLMModelID(
             GridOSAppPreferences.normalizedCommandIntelligenceModelID(
                 commandIntelligenceModelRawValue,
-                providerID: commandIntelligenceProviderID.rawValue
+                providerID: commandIntelligenceProviderRawValue
             )
         )
     }
@@ -445,8 +445,6 @@ struct RootView: View {
             return OpenAICommandProvider()
         case .deepSeek:
             return DeepSeekCommandProvider()
-        case .xAI:
-            return XAICommandProvider()
         default:
             return AnthropicCommandProvider()
         }

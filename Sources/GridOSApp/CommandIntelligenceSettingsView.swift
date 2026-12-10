@@ -136,6 +136,9 @@ struct CommandIntelligenceSettingsView: View {
                 }
             }
         }
+        .onAppear {
+            migrateStoredProviderIfNeeded()
+        }
         .task(id: normalizedProviderIDRawValue) {
             await refreshProviderStatus()
         }
@@ -181,7 +184,7 @@ struct CommandIntelligenceSettingsView: View {
     private var normalizedModelIDRawValue: String {
         GridOSAppPreferences.normalizedCommandIntelligenceModelID(
             modelIDRawValue,
-            providerID: normalizedProviderIDRawValue
+            providerID: providerIDRawValue
         )
     }
 
@@ -194,10 +197,6 @@ struct CommandIntelligenceSettingsView: View {
     }
 
     private var currentProviderArticle: String {
-        if normalizedProviderID == .xAI {
-            return "an"
-        }
-
         guard let firstCharacter = currentProviderDescriptor.displayName
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .first?
@@ -207,6 +206,19 @@ struct CommandIntelligenceSettingsView: View {
         }
 
         return ["A", "E", "I", "O", "U"].contains(firstCharacter) ? "an" : "a"
+    }
+
+    @MainActor
+    private func migrateStoredProviderIfNeeded() {
+        let trimmedProviderID = providerIDRawValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !GridOSAppPreferences.supportedCommandIntelligenceProviderIDs.contains(trimmedProviderID) else {
+            return
+        }
+
+        providerIDRawValue = GridOSAppPreferences.defaultCommandIntelligenceProviderID
+        if !trimmedProviderID.isEmpty || modelIDRawValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            modelIDRawValue = GridOSAppPreferences.defaultCommandIntelligenceModelID
+        }
     }
 
     private var modelHelpText: String {

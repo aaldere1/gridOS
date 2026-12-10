@@ -60,7 +60,7 @@ Command-V now routes through the terminal pane that emitted the shortcut, even
 after pane switching, repeated paste events, and drag-to-rearrange layout
 changes. It keeps the 1.0.14 source-pane Select All fix, the 1.0.13
 source-pane copy fix, the 1.0.12 cross-pane clipboard bridge, steadier metrics,
-Command-T panes, Control-Tab traversal, screenshot OCR, and DeepSeek/xAI
+Command-T panes, Control-Tab traversal, screenshot OCR, and DeepSeek
 provider support.
 
 ## Actual Screenshots
@@ -88,7 +88,7 @@ details.
 - Live local CPU, memory, network, battery, thermal, and process signal.
 - Procedural visual modes for Tron, Matrix, Amber CRT, Redline, Severance, and Apple-native looks.
 - Local launch briefing that explains privacy and command-safety defaults.
-- AI Command Helper with optional Anthropic, OpenAI, DeepSeek, or xAI provider keys.
+- AI Command Helper with optional Anthropic, OpenAI, or DeepSeek provider keys.
 - Keychain-backed provider key storage.
 - Preview-first provider requests: gridOS shows redacted context before a request leaves the app.
 - Screenshot drops for AI Command Helper: gridOS extracts text locally and sends only reviewed OCR text and metadata, not image pixels or local file paths.
@@ -104,7 +104,7 @@ Command-K is designed as a guarded command surface, not a magic text box.
 - **Explain Output** helps read selected terminal output.
 - **Fix Failed Command** helps reason about an error and a safer next attempt.
 - Provider keys are optional and stored in the macOS Keychain.
-- Requests go only to the provider the user configures: Anthropic, OpenAI, DeepSeek, or xAI.
+- Requests go only to the provider the user configures: Anthropic, OpenAI, or DeepSeek.
 - Screenshots can be dropped onto the helper for local OCR context; image pixels stay on the Mac.
 - Commands are inserted for review first; generated commands do not auto-run.
 - Higher-risk command shapes stay behind an explicit confirmation path.
